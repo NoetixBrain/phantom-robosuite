@@ -1,0 +1,61 @@
+<mujoco model="swiftpicker">
+    <compiler angle="radian" autolimits="true"/>
+    <asset>
+        <mesh name="sp_base" file="meshes/swiftpicker/base_link.stl" />
+        <mesh name="sp_linner" file="meshes/swiftpicker/left_inner_link.stl" />
+        <mesh name="sp_louter" file="meshes/swiftpicker/left_outer_link.stl" />
+        <mesh name="sp_lsupport" file="meshes/swiftpicker/left_support_link.stl" />
+        <mesh name="sp_rinner" file="meshes/swiftpicker/right_inner_link.stl" />
+        <mesh name="sp_router" file="meshes/swiftpicker/right_outer_link.stl" />
+        <mesh name="sp_rsupport" file="meshes/swiftpicker/right_support_link.stl" />
+    </asset>
+    <worldbody>
+        <body name="base_mount" pos="0 0 0">
+            <body name="base" pos="0 0 0.007" quat="0.707107 0 0 0.707107">
+                <site name="ft_frame" pos="0 0 0" size="0.01" rgba="1 0 0 0" type="sphere" group="1"/>
+                <inertial pos="0 0 0.055" mass="0.95" diaginertia="0.002 0.002 0.0007" />
+                <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.2 0.2 0.2 1" mesh="sp_base" />
+                <body name="eef" pos="0 0 0.15" quat="1 0 0 0">
+                    <site name="grip_site" pos="0 0 0" size="0.005" rgba="1 0 0 0.5" type="sphere" group="1"/>
+                    <site name="grip_site_cylinder" pos="0 0 0" size="0.005 10" rgba="0 1 0 0.3" type="cylinder" group="1"/>
+                </body>
+            <body name="linner" pos="0.016 0 0.121" quat="0.707107 0.707107 0 0">
+                <inertial pos="0.0202604 0.0187578 2.21631e-14" mass="0.0309053" fullinertia="5.70839e-06 6.36829e-06 9.20486e-06 -4.27624e-06 -4.55843e-10 -5.02422e-10" />
+                <joint name="sp_inner1" pos="0 0 0" axis="0 0 -1" limited="true" range="-0.91 0" damping="0.1" />
+                <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.3 0.3 0.3 1" mesh="sp_linner" />
+                <geom type="mesh" group="0" mesh="sp_linner" name="sp_lfinger_col" solimp="0.99 0.99 0.01" solref="0.01 1" friction="1 0.05 0.01"/>
+            </body>
+            <body name="louter" pos="0.030141 0 0.10415" quat="0.707107 0.707107 0 0">
+                <inertial pos="0.0202604 0.0187578 2.2096e-14" mass="0.0309053" fullinertia="5.70839e-06 6.36829e-06 9.20486e-06 -4.27624e-06 -4.55843e-10 -5.02422e-10" />
+                <joint name="sp_outer1" pos="0 0 0" axis="0 0 -1" limited="true" range="-0.91 0" damping="0.1" />
+                <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.3 0.3 0.3 1" mesh="sp_louter" />
+                <geom type="mesh" group="0" mesh="sp_louter" name="sp_louter_col" solimp="0.99 0.99 0.01" solref="0.01 1" friction="1 0.05 0.01"/>
+            </body>
+            <body name="rinner" pos="-0.016 0 0.121" quat="4.32978e-17 4.32978e-17 0.707107 0.707107">
+                <inertial pos="0.0202604 0.0187578 2.1137e-14" mass="0.0309053" fullinertia="5.70839e-06 6.36829e-06 9.20486e-06 -4.27624e-06 -4.55843e-10 -5.02422e-10" />
+                <joint name="sp_inner2" pos="0 0 0" axis="0 0 1" limited="true" range="0 0.91" damping="0.1" />
+                <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.3 0.3 0.3 1" mesh="sp_rinner" />
+                <geom type="mesh" group="0" mesh="sp_rinner" name="sp_rfinger_col" solimp="0.99 0.99 0.01" solref="0.01 1" friction="1 0.05 0.01"/>
+            </body>
+            <body name="router" pos="-0.030141 0 0.10415" quat="4.32978e-17 4.32978e-17 0.707107 0.707107">
+                <inertial pos="0.0202604 0.0187578 2.1141e-14" mass="0.0309053" fullinertia="5.70839e-06 6.36829e-06 9.20486e-06 -4.27624e-06 -4.55843e-10 -5.02422e-10" />
+                <joint name="sp_outer2" pos="0 0 0" axis="0 0 1" limited="true" range="0 0.91" damping="0.1" />
+                <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.3 0.3 0.3 1" mesh="sp_router" />
+                <geom type="mesh" group="0" mesh="sp_router" name="sp_router_col" solimp="0.99 0.99 0.01" solref="0.01 1" friction="1 0.05 0.01"/>
+            </body>
+            </body>
+        </body>
+    </worldbody>
+    <actuator>
+        <position name="sp_finger" joint="sp_inner1" ctrllimited="true" ctrlrange="-0.91 0" kp="20"/>
+    </actuator>
+    <equality>
+        <joint joint1="sp_inner2" joint2="sp_inner1" polycoef="0 -1 0 0 0"/>
+        <joint joint1="sp_outer1" joint2="sp_inner1" polycoef="0 1 0 0 0"/>
+        <joint joint1="sp_outer2" joint2="sp_inner1" polycoef="0 -1 0 0 0"/>
+    </equality>
+    <sensor>
+        <force name="force_ee" site="ft_frame"/>
+        <torque name="torque_ee" site="ft_frame"/>
+    </sensor>
+</mujoco>

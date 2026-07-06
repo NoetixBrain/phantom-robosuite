@@ -1,6 +1,7 @@
 
 from collections import OrderedDict
 
+import os
 import numpy as np
 import pdb 
 from scipy.spatial.transform import Rotation
@@ -182,6 +183,9 @@ class PhantomBimanual(TwoArmEnv):
     ):
 
         self.bimanual_setup = bimanual_setup
+        # G2 arm base roll (rad) for the g2_shoulders mount; tuned via calibrate_g2.
+        # Overridable via env var for calibration sweeps.
+        self.g2_base_roll = float(os.environ.get("G2_BASE_ROLL", "0.8"))
         # settings for table top
         self.table_full_size = table_full_size
         self.table_friction = table_friction
@@ -279,11 +283,28 @@ class PhantomBimanual(TwoArmEnv):
                     xpos = np.array((-0.00656507, -0.14111039, 1.58980033+robot.robot_model.bottom_offset[2]))
                 robot.robot_model.set_base_xpos(xpos)
                 if count == 1:
-                    rot = np.array((rotation, 0, np.pi/2)) 
-                else: 
+                    rot = np.array((rotation, 0, np.pi/2))
+                else:
                     rot = np.array((0.50415113, -0.05164374, -1.57347674))
                 robot.robot_model.set_base_ori(rot)
                 count += 1
+
+        elif self.bimanual_setup == "g2_shoulders":
+            # AgiBot G2 real dual-arm mount: fixed torso/base, two arms at the true
+            # shoulder offsets (y = +/-0.069, 0.138 m apart), pointing forward/down so
+            # the grippers can reach the hand targets. Only the 7 arm joints move.
+            # robot0 = right arm (y<0), robot1 = left arm (y>0).
+            zbase = self.robot_base_height + self.robot_base_offset  # = 1.5
+            for count, robot in enumerate(self.robots):
+                y = 0.069 if count == 1 else -0.069
+                xpos = np.array((0.0, y, zbase + robot.robot_model.bottom_offset[2]))
+                robot.robot_model.set_base_xpos(xpos)
+                # arm base points down-forward; mirror about x-z plane for the two sides
+                if count == 1:  # left
+                    rot = np.array((self.g2_base_roll, 0.0, np.pi / 2))
+                else:           # right
+                    rot = np.array((-self.g2_base_roll, 0.0, -np.pi / 2))
+                robot.robot_model.set_base_ori(rot)
 
         mujoco_arena = EmptyArena()
 
