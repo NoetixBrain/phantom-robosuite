@@ -17,6 +17,19 @@ from robosuite.utils.placement_samplers import UniformRandomSampler
 from robosuite.utils.transform_utils import convert_quat
 from robosuite.models.objects import BoxObject, CylinderObject
 
+# RoboMIND2.0 dual-Franka (dual_franka_station) base geometry, used for the EgoDex
+# pathway when the arms are Panda. Read verbatim from the RoboMIND2.0-Franka-sim
+# hdf5 `base_to_robot_transformation`: two arms symmetric about y, 1.05 m apart,
+# identity orientation. `x`/`z` anchor the station in the robosuite world and are
+# the only calibration knobs (the human scene rides BASE_T_1). Monkeypatch this
+# dict from the egodex layer to calibrate.
+FRANKA_DUAL_BASE = {
+    "sep": 0.5,           # base-to-base separation in y (RoboMIND rig=1.05; narrowed for EgoDex close hands)
+    "x": 0.0,             # forward offset of the station in world x
+    "z": 0.0,             # height of the arm bases in world z
+    "ori": (0.0, 0.0, 0.0),  # base euler (identity = both arms face +x, as RoboMIND)
+}
+
 class PhantomBimanual(TwoArmEnv):
     """
     This class corresponds to the stacking task for a single robot arm.
@@ -271,19 +284,30 @@ class PhantomBimanual(TwoArmEnv):
                 robot.robot_model.set_base_ori(rot)
                 count += 1
         elif self.bimanual_setup == "shoulders":
-            count = 0
-            for robot, offset, rotation in zip(self.robots, (-0.2, 0.2), (np.pi/3, -np.pi/3)):
-                if count == 1:
-                    xpos = np.array((0, 0.2, self.robot_base_height+self.robot_base_offset+robot.robot_model.bottom_offset[2]))
-                else:
-                    xpos = np.array((-0.00656507, -0.14111039, 1.58980033+robot.robot_model.bottom_offset[2]))
-                robot.robot_model.set_base_xpos(xpos)
-                if count == 1:
-                    rot = np.array((rotation, 0, np.pi/2)) 
-                else: 
-                    rot = np.array((0.50415113, -0.05164374, -1.57347674))
-                robot.robot_model.set_base_ori(rot)
-                count += 1
+            if type(self.robots[0].robot_model).__name__ == "Panda":
+                # EgoDex pathway: RoboMIND2.0 dual-Franka symmetric base. robot0=right
+                # tracks the -y hand target, robot1=left the +y target, so mirror the
+                # RoboMIND (+/-0.525) layout onto our world y. See FRANKA_DUAL_BASE.
+                fb = FRANKA_DUAL_BASE
+                for count, robot in enumerate(self.robots):
+                    y = -fb["sep"] / 2.0 if count == 0 else fb["sep"] / 2.0
+                    xpos = np.array((fb["x"], y, fb["z"] + robot.robot_model.bottom_offset[2]))
+                    robot.robot_model.set_base_xpos(xpos)
+                    robot.robot_model.set_base_ori(np.array(fb["ori"], dtype=float))
+            else:
+                count = 0
+                for robot, offset, rotation in zip(self.robots, (-0.2, 0.2), (np.pi/3, -np.pi/3)):
+                    if count == 1:
+                        xpos = np.array((0, 0.2, self.robot_base_height+self.robot_base_offset+robot.robot_model.bottom_offset[2]))
+                    else:
+                        xpos = np.array((-0.00656507, -0.14111039, 1.58980033+robot.robot_model.bottom_offset[2]))
+                    robot.robot_model.set_base_xpos(xpos)
+                    if count == 1:
+                        rot = np.array((rotation, 0, np.pi/2))
+                    else:
+                        rot = np.array((0.50415113, -0.05164374, -1.57347674))
+                    robot.robot_model.set_base_ori(rot)
+                    count += 1
 
         mujoco_arena = EmptyArena()
 
