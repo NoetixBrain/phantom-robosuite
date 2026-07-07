@@ -1,6 +1,7 @@
 
 from collections import OrderedDict
 
+import os
 import numpy as np
 import pdb 
 from scipy.spatial.transform import Rotation
@@ -14,7 +15,7 @@ from robosuite.models.tasks import ManipulationTask
 from robosuite.utils.mjcf_utils import CustomMaterial
 from robosuite.utils.observables import Observable, sensor
 from robosuite.utils.placement_samplers import UniformRandomSampler
-from robosuite.utils.transform_utils import convert_quat
+from robosuite.utils.transform_utils import convert_quat, euler2mat, mat2euler
 from robosuite.models.objects import BoxObject, CylinderObject
 
 class PhantomBimanual(TwoArmEnv):
@@ -182,6 +183,11 @@ class PhantomBimanual(TwoArmEnv):
     ):
 
         self.bimanual_setup = bimanual_setup
+        # G2 arm base roll (rad) for the g2_shoulders mount; tuned via calibrate_g2.
+        # Overridable via env var for calibration sweeps.
+        self.g2_base_roll = float(os.environ.get("G2_BASE_ROLL", "0.8"))
+        self.g2_roll_offset = np.deg2rad(float(os.environ.get("G2_ROLL_OFFSET", "0.0")))
+        self.g2_yaw_offset = np.deg2rad(float(os.environ.get("G2_YAW_OFFSET", "0.0")))
         # settings for table top
         self.table_full_size = table_full_size
         self.table_friction = table_friction
@@ -279,11 +285,26 @@ class PhantomBimanual(TwoArmEnv):
                     xpos = np.array((-0.00656507, -0.14111039, 1.58980033+robot.robot_model.bottom_offset[2]))
                 robot.robot_model.set_base_xpos(xpos)
                 if count == 1:
-                    rot = np.array((rotation, 0, np.pi/2)) 
-                else: 
+                    rot = np.array((rotation, 0, np.pi/2))
+                else:
                     rot = np.array((0.50415113, -0.05164374, -1.57347674))
                 robot.robot_model.set_base_ori(rot)
                 count += 1
+
+        elif self.bimanual_setup == "g2_shoulders":
+            # AgiBot G2 real dual-arm mount. The side-specific MJCFs already include
+            # the URDF shoulder offsets and right-arm pi roll:
+            #   robot0 = right arm, robot1 = left arm.
+            # Keep both arm-base roots coincident and only apply optional rigid yaw.
+            zbase = self.robot_base_height + self.robot_base_offset  # = 1.5
+            global_yaw = euler2mat(np.array((0.0, 0.0, self.g2_yaw_offset)))
+            for count, robot in enumerate(self.robots):
+                xpos = np.array((0.0, 0.0, zbase + robot.robot_model.bottom_offset[2]))
+                robot.robot_model.set_base_xpos(xpos)
+                # G2_YAW_OFFSET is a rigid-body yaw of the whole two-arm mount.
+                local_rot = np.array((self.g2_roll_offset, 0.0, 0.0))
+                rot = mat2euler(global_yaw @ euler2mat(local_rot))
+                robot.robot_model.set_base_ori(rot)
 
         mujoco_arena = EmptyArena()
 

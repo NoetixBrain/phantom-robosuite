@@ -1,0 +1,75 @@
+<mujoco model="agibot_g2_right">
+    <actuator>
+        <motor ctrllimited="true" ctrlrange="-50.0 50.0" joint="g2_joint1" name="g2_torq_j1"/>
+        <motor ctrllimited="true" ctrlrange="-50.0 50.0" joint="g2_joint2" name="g2_torq_j2"/>
+        <motor ctrllimited="true" ctrlrange="-50.0 50.0" joint="g2_joint3" name="g2_torq_j3"/>
+        <motor ctrllimited="true" ctrlrange="-50.0 50.0" joint="g2_joint4" name="g2_torq_j4"/>
+        <motor ctrllimited="true" ctrlrange="-50.0 50.0" joint="g2_joint5" name="g2_torq_j5"/>
+        <motor ctrllimited="true" ctrlrange="-50.0 50.0" joint="g2_joint6" name="g2_torq_j6"/>
+        <motor ctrllimited="true" ctrlrange="-50.0 50.0" joint="g2_joint7" name="g2_torq_j7"/>
+    </actuator>
+    <asset>
+        <mesh name="arm_link1" file="meshes/arm_link1.stl" />
+        <mesh name="arm_link2" file="meshes/arm_link2.stl" />
+        <mesh name="arm_link3" file="meshes/arm_link3.stl" />
+        <mesh name="arm_link4" file="meshes/arm_link4.stl" />
+        <mesh name="arm_link5" file="meshes/arm_link5.stl" />
+        <mesh name="arm_link6" file="meshes/arm_link6.stl" />
+        <mesh name="arm_link7" file="meshes/arm_link7.stl" />
+    </asset>
+    <worldbody>
+        <body name="base" pos="0 0 0">
+            <camera mode="fixed" name="robotview" pos="1.0 0 0.4" quat="0.653 0.271 0.271 0.653"/>
+            <inertial diaginertia="0 0 0" mass="0" pos="0 0 0"/>
+            <!-- mount attached here -->
+            <body name="arm_base_link" pos="0 0 0.3085" quat="0.707107 -0.707107 0 0">
+                <body name="arm_r_link1" pos="0 0 -0.069" quat="0 1 0 0">
+                    <inertial pos="1.875e-05 0.006003 0.1438" mass="2.0926" fullinertia="0.00524521 0.00455565 0.00237986 0 0 0" />
+                    <joint name="g2_joint1" pos="0 0 0" axis="0 0 1" limited="true" range="-3.0718 3.0718" damping="0.1" />
+                    <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.9 0.9 0.9 1" mesh="arm_link1" />
+                    <geom type="mesh" conaffinity="0" contype="0" group="0" rgba="0.9 0.9 0.9 1" mesh="arm_link1" name="g2_link1_col" />
+                    <body name="arm_r_link2" pos="0 0 0.1745" quat="0.707105 0.707108 0 0">
+                        <inertial pos="-7.03e-06 0.05542 0.010995" mass="1.9432" fullinertia="0.00778924 0.00428622 0.00958569 0 0 0" />
+                        <joint name="g2_joint2" pos="0 0 0" axis="0 0 1" limited="true" range="-2.0595 2.0595" damping="0.1" />
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.9 0.9 0.9 1" mesh="arm_link2" />
+                        <geom type="mesh" conaffinity="0" contype="0" group="0" rgba="0.9 0.9 0.9 1" mesh="arm_link2" name="g2_link2_col" />
+                        <body name="arm_r_link3" pos="0 0 0" quat="0.707105 -0.707108 0 0">
+                            <inertial pos="0.0087411 0.0019043 0.23487" mass="1.6913" fullinertia="0.00598715 0.0057516 0.00178371 -7.58824e-06 -0.000726379 -8.93289e-05" />
+                            <joint name="g2_joint3" pos="0 0 0" axis="0 0 1" limited="true" range="-3.0718 3.0718" damping="0.1" />
+                            <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.9 0.9 0.9 1" mesh="arm_link3" />
+                            <geom type="mesh" conaffinity="0" contype="0" group="0" rgba="0.9 0.9 0.9 1" mesh="arm_link3" name="g2_link3_col" />
+                            <body name="arm_r_link4" pos="0.018 0 0.287" quat="0.707105 0.707108 0 0">
+                                <inertial pos="-0.0086935 0.045984 0.011135" mass="1.5332" fullinertia="0.00416085 0.00286665 0.00539585 0.000291183 4.67545e-05 -0.000106408" />
+                                <joint name="g2_joint4" pos="0 0 0" axis="0 0 1" limited="true" range="-2.4959 1.0123" damping="0.1" />
+                                <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.9 0.9 0.9 1" mesh="arm_link4" />
+                                <geom type="mesh" conaffinity="0" contype="0" group="0" rgba="0.9 0.9 0.9 1" mesh="arm_link4" name="g2_link4_col" />
+                                <body name="arm_r_link5" pos="-0.018 0 0" quat="0.707105 -0.707108 0 0">
+                                    <inertial pos="-0.00036467 0.0001479 0.19902" mass="2.0095" fullinertia="0.0060028 0.00530075 0.00255015 0 0 0" />
+                                    <joint name="g2_joint5" pos="0 0 0" axis="0 0 1" limited="true" range="-3.0718 3.0718" damping="0.1" />
+                                    <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.9 0.9 0.9 1" mesh="arm_link5" />
+                                    <geom type="mesh" conaffinity="0" contype="0" group="0" rgba="0.9 0.9 0.9 1" mesh="arm_link5" name="g2_link5_col" />
+                                    <body name="arm_r_link6" pos="0 0 0.314" quat="0.707105 0.707108 0 0">
+                                        <inertial pos="-0.004911 0.00027206 -8.14e-05" mass="0.67002" fullinertia="0.000502625 0.000452202 0.00042586 0 0 0" />
+                                        <joint name="g2_joint6" pos="0 0 0" axis="0 0 1" limited="true" range="-1.0123 1.0123" damping="0.1" />
+                                        <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.9 0.9 0.9 1" mesh="arm_link6" />
+                                        <geom type="mesh" conaffinity="0" contype="0" group="0" rgba="0.9 0.9 0.9 1" mesh="arm_link6" name="g2_link6_col" />
+                                        <body name="arm_r_link7" pos="0 0 0" quat="0.499998 0.5 0.500002 0.5">
+                                            <inertial pos="0.0451337 4.672e-05 0.00607482" mass="0.31657" fullinertia="0.00043686 0.000847986 0.000625636 -3.29202e-07 5.49611e-05 1.39468e-08" />
+                                            <joint name="g2_joint7" pos="0 0 0" axis="0 0 1" limited="true" range="-1.5359 1.5359" damping="0.1" />
+                                            <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.9 0.9 0.9 1" mesh="arm_link7" />
+                                            <geom type="mesh" conaffinity="0" contype="0" group="0" rgba="0.9 0.9 0.9 1" mesh="arm_link7" name="g2_link7_col" />
+                                            <body name="right_hand" pos="0.095 0 0" quat="-2.59734e-06 0.707105 2.59735e-06 0.707108">
+                                                <camera mode="fixed" name="eye_in_hand" pos="0.05 0 0" quat="0 0.707108 0.707108 0" fovy="75"/>
+                                                <!-- To add gripper -->
+                                            </body>
+                                        </body>
+                                    </body>
+                                </body>
+                            </body>
+                        </body>
+                    </body>
+                </body>
+            </body>
+        </body>
+    </worldbody>
+</mujoco>

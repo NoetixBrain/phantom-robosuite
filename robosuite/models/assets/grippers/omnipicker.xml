@@ -1,0 +1,88 @@
+<mujoco model="omnipicker">
+    <compiler angle="radian" autolimits="true"/>
+    <asset>
+        <mesh name="op_base" file="meshes/omnipicker/convex/base_link.STL" />
+        <mesh name="op_inner1" file="meshes/omnipicker/convex/inner_link1.STL" />
+        <mesh name="op_inner2" file="meshes/omnipicker/convex/inner_link2.STL" />
+        <mesh name="op_inner3" file="meshes/omnipicker/convex/inner_link3.STL" />
+        <mesh name="op_inner4" file="meshes/omnipicker/convex/inner_link4.STL" />
+        <mesh name="op_outer1" file="meshes/omnipicker/convex/outer_link1.STL" />
+        <mesh name="op_outer2" file="meshes/omnipicker/convex/outer_link2.STL" />
+        <mesh name="op_outer3" file="meshes/omnipicker/convex/outer_link3.STL" />
+        <mesh name="op_outer4" file="meshes/omnipicker/convex/outer_link4.STL" />
+    </asset>
+    <worldbody>
+        <body name="base_mount" pos="0 0 0">
+            <body name="base" pos="0 0 0.0051" quat="0.707107 0 0 0.707107">
+                <site name="ft_frame" pos="0 0 0" size="0.01" rgba="1 0 0 0" type="sphere" group="1"/>
+                <inertial pos="-0.00013356 1.5301e-05 0.03322" mass="0.23588" fullinertia="0.00023759547 0.00020118956 0.0001405122 0 0 0" />
+                <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.3 0.3 0.3 1" mesh="op_base" />
+                <geom type="mesh" group="0" mesh="op_base" name="op_base_col" solimp="0.99 0.99 0.01" solref="0.01 1" friction="1 0.05 0.01"/>
+                <body name="eef" pos="0 0 0.105" quat="1 0 0 0">
+                    <site name="grip_site" pos="0 0 0" size="0.006" rgba="1 0 0 0.5" type="sphere" group="1"/>
+                    <site name="grip_site_cylinder" pos="0 0 0" size="0.005 10" rgba="0 1 0 0.3" type="cylinder" group="1"/>
+                </body>
+                <body name="inner1" pos="0 -0.0195 0.0565" quat="0.052024 -0.70519 -0.705022 -0.052037">
+                    <inertial pos="0.0094685 0.0068806 6.5437e-05" mass="0.025428" diaginertia="9.1720834e-06 3.8334008e-06 1.0471027e-05" />
+                    <joint name="op_inner1" pos="0 0 0" axis="0 0 1" limited="true" range="-0.785398 0" damping="0.1" />
+                    <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.55 0.55 0.5 1" mesh="op_inner1" />
+                    <geom type="mesh" group="0" mesh="op_inner1" name="op_inner1_col" solimp="0.99 0.99 0.01" solref="0.01 1" friction="1 0.05 0.01"/>
+                    <body name="inner3" pos="0.030852 -0.018551 0" quat="0 1 0 0">
+                        <inertial pos="0.0088027 -0.007035 1.6424e-05" mass="0.0040132" diaginertia="7.9130353e-08 3.8423887e-07 3.6185602e-07" />
+                        <joint name="op_inner3" pos="0 0 0" axis="0 0 1" limited="true" range="-2 2" damping="0.1" />
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.55 0.55 0.5 1" mesh="op_inner3" />
+                        <body name="inner4" pos="0.018118 -0.01574 0" quat="1 0 0 0">
+                            <inertial pos="0.012508 -0.0079729 9.4339e-05" mass="0.018029" diaginertia="1.3444465e-06 4.2280185e-06 3.9817261e-06" />
+                            <joint name="op_inner4" pos="0 0 0" axis="0 0 1" limited="true" range="-2 2" damping="0.1" />
+                            <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.55 0.55 0.5 1" mesh="op_inner4" />
+                            <body name="inner2" pos="0 -0.01 0" quat="1 0 0 0">
+                                <inertial pos="0.014869 -0.0036066 0.00029307" mass="0.022591" diaginertia="4.8113168e-06 2.9805385e-05 2.5403463e-05" />
+                                <joint name="op_inner0" pos="0 0 0" axis="0 0 1" limited="true" range="-2 2" damping="0.1" />
+                                <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.55 0.55 0.5 1" mesh="op_inner2" />
+                                <geom type="mesh" group="0" mesh="op_inner2" name="op_inner2_col" solimp="0.99 0.99 0.01" solref="0.01 1" friction="1 0.05 0.01"/>
+                            </body>
+                        </body>
+                    </body>
+                </body>
+                <body name="outer1" pos="0 0.0195 0.0565" quat="0.052024 -0.70519 -0.705022 -0.052037">
+                    <inertial pos="0.0095051 -0.0068479 6.8268e-05" mass="0.025428" diaginertia="9.1470314e-06 3.801901e-06 1.0413078e-05" />
+                    <joint name="op_outer1" pos="0 0 0" axis="0 0 1" limited="true" range="0 0.785398" damping="0.1" />
+                    <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.55 0.55 0.5 1" mesh="op_outer1" />
+                    <geom type="mesh" group="0" mesh="op_outer1" name="op_outer1_col" solimp="0.99 0.99 0.01" solref="0.01 1" friction="1 0.05 0.01"/>
+                    <body name="outer3" pos="0.030852 0.018551 0" quat="0 1 0 0">
+                        <inertial pos="0.0088027 0.007035 -1.6424e-05" mass="0.0040132" diaginertia="7.9130353e-08 3.8423887e-07 3.6185602e-07" />
+                        <joint name="op_outer3" pos="0 0 0" axis="0 0 1" limited="true" range="-2 2" damping="0.1" />
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.55 0.55 0.5 1" mesh="op_outer3" />
+                        <body name="outer4" pos="0.018118 0.01574 0" quat="1 0 0 0">
+                            <inertial pos="0.016206 0.0094593 4.7668e-05" mass="0.035835" diaginertia="1.7278545e-05 1.1480484e-05 5.8972392e-06" />
+                            <joint name="op_outer4" pos="0 0 0" axis="0 0 1" limited="true" range="-2 2" damping="0.1" />
+                            <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.55 0.55 0.5 1" mesh="op_outer4" />
+                            <body name="outer2" pos="0 0.01 0" quat="1 0 0 0">
+                                <inertial pos="0.016268 0.0040555 0.00030323" mass="0.025142" diaginertia="6.6962753e-06 3.5571481e-05 2.9443722e-05" />
+                                <joint name="op_outer0" pos="0 0 0" axis="0 0 1" limited="true" range="-2 2" damping="0.1" />
+                                <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.55 0.55 0.5 1" mesh="op_outer2" />
+                                <geom type="mesh" group="0" mesh="op_outer2" name="op_outer2_col" solimp="0.99 0.99 0.01" solref="0.01 1" friction="1 0.05 0.01"/>
+                            </body>
+                        </body>
+                    </body>
+                </body>
+            </body>
+        </body>
+    </worldbody>
+    <actuator>
+        <position name="op_finger" joint="op_inner1" ctrllimited="true" ctrlrange="-0.785398 0" kp="20"/>
+    </actuator>
+    <equality>
+        <joint joint1="op_outer1" joint2="op_inner1" polycoef="0 -1 0 0 0"/>
+        <joint joint1="op_inner3" joint2="op_inner1" polycoef="0 0.1 0 0 0"/>
+        <joint joint1="op_inner4" joint2="op_inner1" polycoef="0 0.25 0 0 0"/>
+        <joint joint1="op_inner0" joint2="op_inner1" polycoef="0 -0.7 0 0 0"/>
+        <joint joint1="op_outer3" joint2="op_inner1" polycoef="0 0.1 0 0 0"/>
+        <joint joint1="op_outer4" joint2="op_inner1" polycoef="0 -0.25 0 0 0"/>
+        <joint joint1="op_outer0" joint2="op_inner1" polycoef="0 0.7 0 0 0"/>
+    </equality>
+    <sensor>
+        <force name="force_ee" site="ft_frame"/>
+        <torque name="torque_ee" site="ft_frame"/>
+    </sensor>
+</mujoco>

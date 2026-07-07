@@ -11,6 +11,8 @@ from .panda_gripper import PandaGripper
 from .jaco_three_finger_gripper import JacoThreeFingerGripper, JacoThreeFingerDexterousGripper
 from .robotiq_140_gripper import Robotiq140Gripper
 from .wiping_gripper import WipingGripper
+from .swiftpicker_gripper import SwiftPickerGripper
+from .omnipicker_gripper import OmniPickerGripper
 from .null_gripper import NullGripper
 
 
@@ -25,6 +27,8 @@ GRIPPER_MAPPING = {
     "RobotiqThreeFingerGripper": RobotiqThreeFingerGripper,
     "RobotiqThreeFingerDexterousGripper": RobotiqThreeFingerDexterousGripper,
     "Robotiq85GripperRealKinova": Robotiq85GripperRealKinova,
+    "SwiftPicker": SwiftPickerGripper,
+    "OmniPicker": OmniPickerGripper,
     None: NullGripper,
 }
 
